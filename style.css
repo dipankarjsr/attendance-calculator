@@ -1,0 +1,370 @@
+:root {
+    /* Token Defaults (Light Theme) */
+    --primary: #3b82f6;
+    --primary-hover: #2563eb;
+    --bg-body: #f8fafc;
+    --bg-card: #ffffff;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --border-color: #e2e8f0;
+    --nav-bg: rgba(255, 255, 255, 0.8);
+    --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    --input-bg: #f1f5f9;
+    --success: #10b981;
+    --danger: #ef4444;
+    --accent: #3b82f6;
+    --font-main: 'Outfit', sans-serif;
+    --radius: 1.25rem;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Dark Theme */
+.theme-dark {
+    --primary: #fbbf24;
+    --primary-hover: #f59e0b;
+    --bg-body: #0f172a;
+    --bg-card: #1e293b;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --border-color: #334155;
+    --nav-bg: rgba(15, 23, 42, 0.9);
+    --card-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    --input-bg: #334155;
+    --accent: #fbbf24;
+}
+
+/* Green Theme */
+.theme-green {
+    --primary: #059669;
+    --primary-hover: #047857;
+    --bg-body: #ecfdf5;
+    --bg-card: #ffffff;
+    --text-main: #064e3b;
+    --text-muted: #34d399;
+    --border-color: #d1fae5;
+    --nav-bg: rgba(236, 253, 245, 0.9);
+    --card-shadow: 0 10px 30px rgba(5, 150, 105, 0.1);
+    --input-bg: #f0fdf4;
+    --accent: #059669;
+}
+
+/* Gradient Theme */
+.theme-gradient {
+    --primary: #ffffff;
+    --primary-hover: #f1f5f9;
+    --bg-body: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    --bg-card: rgba(255, 255, 255, 0.15);
+    --text-main: #ffffff;
+    --text-muted: rgba(255, 255, 255, 0.9);
+    --border-color: rgba(255, 255, 255, 0.3);
+    --nav-bg: rgba(0, 0, 0, 0.3);
+    --card-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+    --input-bg: rgba(255, 255, 255, 0.1);
+    --accent: #ffffff;
+    --glass: blur(15px);
+}
+
+.theme-gradient .input-stepper input,
+.theme-gradient .btn-step,
+.theme-gradient .form-label,
+.theme-gradient .navbar-brand,
+.theme-gradient .nav-link,
+.theme-gradient .percentage-value,
+.theme-gradient .accordion-button {
+    color: #ffffff !important;
+}
+
+.theme-gradient .btn-step {
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.theme-gradient .input-stepper {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.theme-gradient .accordion-item {
+    background: transparent;
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.theme-gradient .accordion-button::after {
+    filter: brightness(0) invert(1);
+}
+
+.theme-gradient .summary-box,
+.theme-gradient .recommendation-card,
+.theme-gradient .bg-light {
+    background: rgba(255, 255, 255, 0.1) !important;
+    color: #ffffff !important;
+}
+
+.theme-gradient .text-muted {
+    color: rgba(255, 255, 255, 0.8) !important;
+}
+
+* {
+    transition: var(--transition);
+}
+
+body {
+    font-family: var(--font-main);
+    background: var(--bg-body);
+    background-attachment: fixed;
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Navbar */
+.navbar {
+    background: var(--nav-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-color);
+    padding: 1rem 0;
+}
+
+.navbar-brand {
+    color: var(--text-main) !important;
+    font-size: 1.5rem;
+    letter-spacing: -0.5px;
+}
+
+.logo-icon {
+    width: 35px;
+    height: 35px;
+    background: var(--primary);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    font-size: 1.2rem;
+}
+
+.nav-link {
+    color: var(--text-muted) !important;
+    font-weight: 500;
+    margin: 0 10px;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--primary) !important;
+}
+
+/* Theme Toggle Button */
+.btn-theme-toggle {
+    background: var(--input-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    border-radius: 50px;
+    padding: 0.5rem 1.25rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.btn-theme-toggle:hover {
+    background: var(--border-color);
+}
+
+/* Cards */
+.main-card,
+.result-card {
+    background: var(--bg-card);
+    backdrop-filter: var(--glass);
+    border-radius: var(--radius);
+    box-shadow: var(--card-shadow);
+    border: 1px solid var(--border-color) !important;
+}
+
+/* Inputs & Steppers */
+.form-label {
+    font-weight: 600;
+    color: var(--text-main);
+    font-size: 0.95rem;
+}
+
+.input-stepper {
+    display: flex;
+    align-items: center;
+    background: var(--input-bg);
+    border-radius: 12px;
+    padding: 5px;
+    border: 1px solid var(--border-color);
+}
+
+.input-stepper input {
+    background: transparent;
+    border: none;
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--text-main);
+}
+
+.input-stepper input:focus {
+    box-shadow: none;
+    background: transparent;
+}
+
+.btn-step {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    border: none;
+    background: var(--bg-card);
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.btn-step:hover {
+    background: var(--primary);
+    color: white;
+}
+
+/* Buttons */
+.btn-calculate {
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    transition: var(--transition);
+}
+
+.btn-calculate:hover {
+    background: var(--primary-hover);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Circular Progress */
+.circular-progress {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: conic-gradient(var(--primary) 0deg, var(--input-bg) 0deg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 10px;
+}
+
+.circular-progress::before {
+    content: "";
+    position: absolute;
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    background: var(--bg-card);
+}
+
+.percentage-value {
+    position: relative;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--text-main);
+}
+
+/* Result States */
+.status-badge {
+    padding: 0.5rem 1.5rem;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 700;
+    display: inline-block;
+}
+
+.status-valid {
+    background: rgba(16, 185, 129, 0.1);
+    color: var(--success);
+}
+
+.status-invalid {
+    background: rgba(239, 68, 68, 0.1);
+    color: var(--danger);
+}
+
+.summary-box {
+    background: var(--input-bg);
+    width: 100%;
+}
+
+.recommendation-card {
+    background: var(--input-bg);
+    border-left: 4px solid var(--primary);
+    width: 100%;
+}
+
+/* Icons */
+.empty-state-icon {
+    font-size: 4rem;
+    color: var(--text-muted);
+    opacity: 0.3;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#resultState:not(.d-none) {
+    animation: fadeInUp 0.5s ease forwards;
+}
+
+/* Tooltip Customization */
+.tooltip-inner {
+    background-color: var(--text-main);
+    color: var(--bg-card);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .app-container {
+        padding: 0 10px;
+    }
+
+    .main-card,
+    .result-card {
+        padding: 1rem;
+    }
+}
+
+/* Floating Animation for Result Section */
+.result-card.active {
+    border-color: var(--primary) !important;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-body);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
+}
